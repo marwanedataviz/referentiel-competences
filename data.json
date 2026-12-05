@@ -1,8 +1,8 @@
 {
- "mis_a_jour": "2026-12-05T16:21:47+00:00",
+ "mis_a_jour": "2026-12-05T16:43:23+00:00",
  "accueil": {
   "titre": "Référentiel de compétences numériques",
-  "texte": "Bienvenue ! Ce référentiel vous aide à faire le point sur vos compétences numériques dans les outils de l'AP-HP. Choisissez une thématique, puis indiquez pour chaque compétence si vous la maîtrisez (✅), si vous souhaitez l'apprendre (❌) ou si vous avez une question (❓). À la fin, téléchargez votre fiche de résultats avec les liens vers les formations utiles. Vos réponses sont enregistrées pour l'équipe formation, afin d'adapter les formations proposées."
+  "texte": "Bienvenue ! Ce référentiel vous aide à faire le point sur vos compétences numériques dans les outils de l'AP-HP. Choisissez une thématique, puis indiquez pour chaque compétence si vous la maîtrisez, si vous souhaitez l'apprendre ou si vous avez une question. À la fin, téléchargez votre fiche de résultats avec les liens vers les formations utiles. Vos réponses sont enregistrées pour l'équipe formation, afin d'adapter les formations proposées."
  },
  "lignes": [
   {
@@ -261,7 +261,7 @@
    "id": 37,
    "thematique": "E - Prise en charge patient",
    "chapitre": "E.3 - Admission – Mouvement – Sortie",
-   "competence": "3.7 - Savoir trouver les demandes de RDV",
+   "competence": "E.3.7 - Savoir trouver les demandes de RDV",
    "lien": "https://example.org/formation-factice/37"
   },
   {
