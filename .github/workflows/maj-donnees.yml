@@ -1,0 +1,38 @@
+name: Copie nocturne du Grist
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lire le Grist et écrire data.json
+        env:
+          GRIST_SERVER: ${{ secrets.GRIST_SERVER }}
+          GRIST_DOC_ID: ${{ secrets.GRIST_DOC_ID }}
+          GRIST_API_KEY: ${{ secrets.GRIST_API_KEY }}
+        run: python scripts/export_grist.py
+
+      - name: Enregistrer data.json s'il a changé
+        run: |
+          git config user.name "robot-referentiel"
+          git config user.email "robot-referentiel@users.noreply.github.com"
+          git add data.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+          else
+            git commit -m "Mise à jour automatique du référentiel depuis Grist"
+            git push
+          fi
