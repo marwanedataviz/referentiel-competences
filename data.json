@@ -1,0 +1,457 @@
+{
+ "mis_a_jour": "2026-12-05T16:21:47+00:00",
+ "accueil": {
+  "titre": "Référentiel de compétences numériques",
+  "texte": "Bienvenue ! Ce référentiel vous aide à faire le point sur vos compétences numériques dans les outils de l'AP-HP. Choisissez une thématique, puis indiquez pour chaque compétence si vous la maîtrisez (✅), si vous souhaitez l'apprendre (❌) ou si vous avez une question (❓). À la fin, téléchargez votre fiche de résultats avec les liens vers les formations utiles. Vos réponses sont enregistrées pour l'équipe formation, afin d'adapter les formations proposées."
+ },
+ "lignes": [
+  {
+   "id": 1,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.1 - Savoir se connecter et naviguer dans Orbis",
+   "lien": "https://example.org/formation-factice/1"
+  },
+  {
+   "id": 2,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.1 - Savoir se connecter et naviguer dans Orbis",
+   "lien": "https://example.org/formation-factice/2"
+  },
+  {
+   "id": 3,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.1 - Savoir se connecter et naviguer dans Orbis",
+   "lien": "https://example.org/formation-factice/3"
+  },
+  {
+   "id": 4,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.1 - Savoir se connecter et naviguer dans Orbis",
+   "lien": "https://example.org/formation-factice/4"
+  },
+  {
+   "id": 5,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.2 - Savoir consulter les données du dossier patient",
+   "lien": "https://example.org/formation-factice/5"
+  },
+  {
+   "id": 6,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.2 - Savoir consulter les données du dossier patient",
+   "lien": "https://example.org/formation-factice/6"
+  },
+  {
+   "id": 7,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.2 - Savoir consulter les données du dossier patient",
+   "lien": "https://example.org/formation-factice/7"
+  },
+  {
+   "id": 8,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.2 - Savoir consulter les données du dossier patient",
+   "lien": "https://example.org/formation-factice/8"
+  },
+  {
+   "id": 9,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.2 - Savoir consulter les données du dossier patient",
+   "lien": "https://example.org/formation-factice/9"
+  },
+  {
+   "id": 10,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.2 - Savoir consulter les données du dossier patient",
+   "lien": "https://example.org/formation-factice/10"
+  },
+  {
+   "id": 11,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.2 - Savoir consulter les données du dossier patient",
+   "lien": "https://example.org/formation-factice/11"
+  },
+  {
+   "id": 12,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.1 - Navigation dans le DPI",
+   "competence": "E.1.2 - Savoir consulter les données du dossier patient",
+   "lien": "https://example.org/formation-factice/12"
+  },
+  {
+   "id": 13,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.2 - La programmation",
+   "competence": "E.2.1 - Savoir programmer une consultation",
+   "lien": "https://example.org/formation-factice/13"
+  },
+  {
+   "id": 14,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.2 - La programmation",
+   "competence": "E.2.1 - Savoir programmer une consultation",
+   "lien": "https://example.org/formation-factice/14"
+  },
+  {
+   "id": 15,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.2 - La programmation",
+   "competence": "E.2.1 - Savoir programmer une consultation",
+   "lien": "https://example.org/formation-factice/15"
+  },
+  {
+   "id": 16,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.2 - La programmation",
+   "competence": "E.2.2 - Savoir programmer une hospitalisation",
+   "lien": "https://example.org/formation-factice/16"
+  },
+  {
+   "id": 17,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.2 - La programmation",
+   "competence": "E.2.2 - Savoir programmer une hospitalisation",
+   "lien": "https://example.org/formation-factice/17"
+  },
+  {
+   "id": 18,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.2 - La programmation",
+   "competence": "E.2.3 - Savoir programmer un plateau technique (bloc, radiologie, etc.)",
+   "lien": "https://example.org/formation-factice/18"
+  },
+  {
+   "id": 19,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.2 - La programmation",
+   "competence": "E.2.3 - Savoir programmer un plateau technique (bloc, radiologie, etc.)",
+   "lien": "https://example.org/formation-factice/19"
+  },
+  {
+   "id": 20,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.2 - La programmation",
+   "competence": "E.2.3 - Savoir programmer un plateau technique (bloc, radiologie, etc.)",
+   "lien": "https://example.org/formation-factice/20"
+  },
+  {
+   "id": 21,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.1 - Savoir comment identifier un patient (identitovigilance)",
+   "lien": "https://example.org/formation-factice/21"
+  },
+  {
+   "id": 22,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.2 - Savoir faire l'admission administrative",
+   "lien": "https://example.org/formation-factice/22"
+  },
+  {
+   "id": 23,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.2 - Savoir faire l'admission administrative",
+   "lien": "https://example.org/formation-factice/23"
+  },
+  {
+   "id": 24,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.2 - Savoir faire l'admission administrative",
+   "lien": "https://example.org/formation-factice/24"
+  },
+  {
+   "id": 25,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.2 - Savoir faire l'admission administrative",
+   "lien": "https://example.org/formation-factice/25"
+  },
+  {
+   "id": 26,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.2 - Savoir faire l'admission administrative",
+   "lien": "https://example.org/formation-factice/26"
+  },
+  {
+   "id": 27,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.2 - Savoir faire l'admission administrative",
+   "lien": "https://example.org/formation-factice/27"
+  },
+  {
+   "id": 28,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.3 - Savoir tracer les droits du patient",
+   "lien": "https://example.org/formation-factice/28"
+  },
+  {
+   "id": 29,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.3 - Savoir tracer les droits du patient",
+   "lien": "https://example.org/formation-factice/29"
+  },
+  {
+   "id": 30,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.4 - Savoir héberger un patient dans son unité de soin",
+   "lien": "https://example.org/formation-factice/30"
+  },
+  {
+   "id": 31,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.4 - Savoir héberger un patient dans son unité de soin",
+   "lien": "https://example.org/formation-factice/31"
+  },
+  {
+   "id": 32,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.5 - Savoir produire les documents de sortie",
+   "lien": "https://example.org/formation-factice/32"
+  },
+  {
+   "id": 33,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.5 - Savoir produire les documents de sortie",
+   "lien": "https://example.org/formation-factice/33"
+  },
+  {
+   "id": 34,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.5 - Savoir produire les documents de sortie",
+   "lien": "https://example.org/formation-factice/34"
+  },
+  {
+   "id": 35,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.6 - Savoir sortir un patient de son unité de soin",
+   "lien": "https://example.org/formation-factice/35"
+  },
+  {
+   "id": 36,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "E.3.6 - Savoir sortir un patient de son unité de soin",
+   "lien": "https://example.org/formation-factice/36"
+  },
+  {
+   "id": 37,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.3 - Admission – Mouvement – Sortie",
+   "competence": "3.7 - Savoir trouver les demandes de RDV",
+   "lien": "https://example.org/formation-factice/37"
+  },
+  {
+   "id": 38,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.1 - Savoir tracer le recueil de données cliniques",
+   "lien": "https://example.org/formation-factice/38"
+  },
+  {
+   "id": 39,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.1 - Savoir tracer le recueil de données cliniques",
+   "lien": "https://example.org/formation-factice/39"
+  },
+  {
+   "id": 40,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.1 - Savoir tracer le recueil de données cliniques",
+   "lien": "https://example.org/formation-factice/40"
+  },
+  {
+   "id": 41,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.1 - Savoir tracer le recueil de données cliniques",
+   "lien": "https://example.org/formation-factice/41"
+  },
+  {
+   "id": 42,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.2 - Savoir générer le plan de soin",
+   "lien": "https://example.org/formation-factice/42"
+  },
+  {
+   "id": 43,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.2 - Savoir générer le plan de soin",
+   "lien": "https://example.org/formation-factice/43"
+  },
+  {
+   "id": 44,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.2 - Savoir générer le plan de soin",
+   "lien": "https://example.org/formation-factice/44"
+  },
+  {
+   "id": 45,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.2 - Savoir tracer le recueil de données clinique",
+   "lien": "https://example.org/formation-factice/45"
+  },
+  {
+   "id": 46,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.2 - Savoir tracer le recueil de données clinique",
+   "lien": "https://example.org/formation-factice/46"
+  },
+  {
+   "id": 47,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.2 - Savoir tracer le recueil de données clinique",
+   "lien": "https://example.org/formation-factice/47"
+  },
+  {
+   "id": 48,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.3 - Surveillance et évaluation du patient",
+   "lien": "https://example.org/formation-factice/48"
+  },
+  {
+   "id": 49,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.3 - Surveillance et évaluation du patient",
+   "lien": "https://example.org/formation-factice/49"
+  },
+  {
+   "id": 50,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.3 - Surveillance et évaluation du patient",
+   "lien": "https://example.org/formation-factice/50"
+  },
+  {
+   "id": 51,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.3 - Surveillance et évaluation du patient",
+   "lien": "https://example.org/formation-factice/51"
+  },
+  {
+   "id": 52,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.3 - Surveillance et évaluation du patient",
+   "lien": "https://example.org/formation-factice/52"
+  },
+  {
+   "id": 53,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.3 - Surveillance et évaluation du patient",
+   "lien": "https://example.org/formation-factice/53"
+  },
+  {
+   "id": 54,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.3 - Surveillance et évaluation du patient",
+   "lien": "https://example.org/formation-factice/54"
+  },
+  {
+   "id": 55,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.4 - Savoir faire les transmissions",
+   "lien": "https://example.org/formation-factice/55"
+  },
+  {
+   "id": 56,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.4 - Savoir faire les transmissions",
+   "lien": "https://example.org/formation-factice/56"
+  },
+  {
+   "id": 57,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.4 - Savoir faire les transmissions",
+   "lien": "https://example.org/formation-factice/57"
+  },
+  {
+   "id": 58,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.4 - Savoir faire les transmissions",
+   "lien": "https://example.org/formation-factice/58"
+  },
+  {
+   "id": 59,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.4 - Savoir faire les transmissions",
+   "lien": "https://example.org/formation-factice/59"
+  },
+  {
+   "id": 60,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.4 - Savoir faire les transmissions",
+   "lien": "https://example.org/formation-factice/60"
+  },
+  {
+   "id": 61,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.4 - Savoir faire les transmissions",
+   "lien": "https://example.org/formation-factice/61"
+  },
+  {
+   "id": 62,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.4 - Démarche clinique",
+   "competence": "E.4.4 - Savoir faire les transmissions",
+   "lien": "https://example.org/formation-factice/62"
+  },
+  {
+   "id": 63,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.5 - Prescription",
+   "competence": "E.5.1 - Valider une prescription médicale",
+   "lien": "https://example.org/formation-factice/63"
+  },
+  {
+   "id": 64,
+   "thematique": "E - Prise en charge patient",
+   "chapitre": "E.5 - Prescription",
+   "competence": "E.5.2 - Consulter les médicaments à administrer et tracer l'administration",
+   "lien": "https://example.org/formation-factice/64"
+  }
+ ]
+}

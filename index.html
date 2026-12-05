@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Référentiel de compétences numériques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2A6B;--jaune:#FFD626;--clair:#F4F6FB;--gris:#4A5578;--bord:#E6E9F2;
+  --vert:#1E8A5A;--vert-p:#E3F4EB;--corail:#C24A24;--corail-p:#FBE6DF;--jaune-p:#FFF4C2;--violet:#6E4BD8;--violet-p:#EEE8FC;
+  --titre:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);background:#fff;overflow-x:clip}
+a{color:var(--navy)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.in{max-width:1160px;margin:0 auto;padding-inline:24px}
+.titre{font-family:var(--titre);font-weight:800;letter-spacing:-.02em;margin:0}
+.surl{background:var(--jaune);padding:0 .18em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;border:2px solid var(--navy);background:var(--navy);color:#fff}
+.btn.sec{background:#fff;color:var(--navy)}
+.btn.ombre{box-shadow:6px 6px 0 var(--jaune)}
+.reperes{font-size:13px;font-weight:700;letter-spacing:.06em}
+.gris{color:var(--gris)}
+.cache{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{border-bottom:1px solid var(--bord);background:#fff}
+header.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{width:36px;height:36px;border-radius:10px;background:var(--jaune);display:grid;place-items:center;font-family:var(--titre);font-size:18px}
+.logo span{display:flex;flex-direction:column;line-height:1.25}.logo small{font-size:12px;color:var(--gris)}
+</style>
+<header class="top"><div class="in">
+  <a class="logo" href="#accueil"><b>R</b><span><strong id="nom-site">Référentiel de compétences</strong><small>AP-HP · Compétences numériques</small></span></a>
+  <a class="btn" href="#resultats" style="min-height:44px;font-size:14px;padding:0 18px">Mes résultats</a>
+</div></header>
+
+<main id="app"><p class="in" style="padding-block:40px">Chargement…</p></main>
+
+<style>
+footer.bas{background:var(--navy);color:#fff}
+footer.bas .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:26px;font-size:14px}
+</style>
+<footer class="bas"><div class="in"><span>Référentiel de compétences numériques · prototype</span><span id="pied-info" style="color:#C9D0E3"></span></div></footer>
+
+<!-- ============ Styles des 3 écrans ============ -->
+<style>
+/* Accueil */
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-block:60px 72px}
+.hero .txt{flex:999 1 520px;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.03}
+.hero p.bienv{margin:0;font-size:19px;color:var(--gris);max-width:640px;white-space:pre-line}
+.qui{background:var(--clair);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:620px}
+.qui .champs{display:flex;gap:10px;flex-wrap:wrap}
+.qui .champ{flex:1 1 180px;display:flex;flex-direction:column;gap:6px}
+.qui label{font-size:13px;font-weight:600}
+.qui input{min-height:48px;border:2px solid #C9D0E3;border-radius:14px;padding:0 14px;font:inherit;font-size:16px;color:var(--navy);background:#fff}
+.qui input[aria-invalid=true]{border-color:var(--corail)}
+.erreur{color:var(--corail);font-size:14px;font-weight:600}
+.legende{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--gris)}
+.legende span{display:inline-flex;align-items:center;gap:8px}
+.rond{width:22px;height:22px;border-radius:999px;display:inline-grid;place-items:center;font-weight:800;font-size:13px}
+.mosaique{flex:1 1 300px;max-width:360px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mosaique i{aspect-ratio:1;display:block}
+.themes-zone{background:var(--clair)}
+.themes-zone .in{padding-block:60px 80px;display:flex;flex-direction:column;gap:26px}
+.themes-zone h2{font-size:clamp(32px,4.5vw,48px);line-height:1.05}
+.liste-themes{display:flex;flex-direction:column;gap:16px}
+.theme-dispo{position:relative;overflow:hidden;color:#fff;border-radius:28px;padding:30px 32px;text-decoration:none;display:flex;align-items:center;gap:28px;flex-wrap:wrap;transition:transform .15s}
+.theme-dispo:hover{transform:translateY(-3px)}
+.theme-dispo .lettre{position:relative;width:64px;height:64px;border-radius:18px;background:#fff;display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:30px;flex-shrink:0}
+.theme-dispo .corps{position:relative;flex:1 1 420px;display:flex;flex-direction:column;gap:10px}
+.theme-dispo h3{font-size:clamp(26px,3.4vw,36px);line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:13px}
+.theme-dispo .go{position:relative;background:#fff;color:var(--navy);padding:14px 22px;border-radius:999px;font-weight:700;display:inline-flex;gap:10px;align-items:center}
+.theme-bientot{position:relative;overflow:hidden;border-radius:28px;padding:22px 28px;min-height:96px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.theme-bientot .lettre{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex-shrink:0}
+.theme-bientot h3{flex:1 1 240px;font-size:26px}
+.deco{position:absolute;pointer-events:none}
+
+/* Compétences */
+.bandeau{color:#fff;position:relative;overflow:hidden}
+.bandeau .in{position:relative;padding-block:22px 40px;display:flex;flex-direction:column;gap:18px}
+.bandeau .haut{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bandeau h1{font-size:clamp(40px,6vw,64px);line-height:1.03;margin-top:6px}
+.bandeau .stats{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;align-items:baseline}
+.bandeau .stats strong{font-family:var(--titre);font-size:26px}
+.verre{background:rgba(255,255,255,.18);color:#fff}
+.deux-col{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding-block:40px 80px}
+.col-liste{flex:999 1 560px;display:flex;flex-direction:column;gap:34px}
+.chap-tete{border:0;border-top:3px solid var(--navy);background:none;padding:16px 0 4px;display:flex;align-items:baseline;gap:16px;text-align:left;color:var(--navy);width:100%}
+.chap-tete .num{font-family:var(--titre);font-weight:800;font-size:44px;line-height:1}
+.chap-tete .t{display:flex;flex-direction:column;gap:2px;flex:1}
+.chap-tete .t b{font-family:var(--titre);font-size:24px}
+.chap-tete .t small{font-size:13px;color:var(--gris)}
+.items{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.item{background:#fff;border:1px solid var(--bord);border-radius:20px;padding:14px 16px 14px 20px;display:flex;flex-direction:column;gap:10px}
+.item.ok{background:#F3FAF6;border-color:#B8E0CB}.item.ko{background:#FFF7F4;border-color:#F2C4B5}.item.q{background:#FFFCEB;border-color:#F2DE8A}
+.item .ligne{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.item .texte{flex:1 1 280px;font-size:15px;font-weight:500;line-height:1.4}
+.choix{display:flex;gap:8px;flex-wrap:wrap}
+.choix button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;border:2px solid #DDE2EE;background:#fff;color:var(--gris)}
+.choix .bq{width:44px;padding:0;justify-content:center;font-size:17px;font-weight:800}
+.choix .bok[aria-pressed=true]{background:var(--vert-p);border-color:var(--vert);color:var(--vert)}
+.choix .bko[aria-pressed=true]{background:var(--corail-p);border-color:var(--corail);color:var(--corail)}
+.choix .bq[aria-pressed=true]{background:var(--jaune);border-color:var(--navy);color:var(--navy)}
+.etat-envoi{font-size:12px;color:var(--gris);display:flex;align-items:center;gap:6px}
+.etat-envoi i{width:8px;height:8px;border-radius:50%;background:var(--vert);display:inline-block}
+.etat-envoi.attente i{background:#E0A100}
+.remarque{background:var(--jaune-p);border-radius:12px;padding:8px 12px;font-size:14px}
+.bulle{align-self:flex-end;width:min(420px,100%);background:#fff;border:2px solid var(--navy);border-radius:20px;padding:16px;box-shadow:6px 6px 0 var(--jaune);display:flex;flex-direction:column;gap:10px}
+.bulle label{font-weight:700;font-size:15px}
+.bulle textarea{min-height:84px;border:1px solid #C9D0E3;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+.bulle .act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.bulle .btn{min-height:44px;font-size:14px;padding:0 16px}
+aside.bilan{flex:1 1 280px;background:var(--clair);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.jauge{height:10px;background:#fff;border-radius:999px;overflow:hidden}.jauge span{display:block;height:100%;border-radius:999px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini div{border-radius:18px;padding:14px}.mini strong{display:block;font-family:var(--titre);font-size:32px;line-height:1.1}.mini span{font-size:13px}
+
+/* Résultats */
+.res-tete{padding-block:52px 18px;display:flex;flex-direction:column;gap:14px}
+.res-tete h1{font-size:clamp(44px,6vw,68px);line-height:1.02}
+.compteurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-block:16px 40px}
+.compteur{position:relative;overflow:hidden;border-radius:28px;padding:24px 26px;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end}
+.compteur strong{font-family:var(--titre);font-size:clamp(44px,5vw,60px);line-height:1}
+.compteur span{font-size:16px;font-weight:600}
+.classement{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));column-gap:32px}
+.classement a{border-top:3px solid var(--navy);padding:18px 0;display:flex;align-items:center;gap:18px;text-decoration:none}
+.classement .n{font-family:var(--titre);font-weight:800;font-size:36px;color:var(--corail);width:56px;flex-shrink:0}
+.classement .t{display:flex;flex-direction:column;gap:3px;flex:1}
+.classement .t b{font-size:15px;line-height:1.35}.classement .t small{font-size:13px;color:var(--gris)}
+.blocs{display:flex;flex-wrap:wrap;gap:20px;padding-block:16px 56px}
+.blocs>div{flex:1 1 460px;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.blocs h3{font-size:26px}
+.blocs ul{margin:0;padding-left:20px}.blocs li{margin:6px 0}
+.final{background:var(--jaune);position:relative;overflow:hidden}
+.final .in{position:relative;padding-block:60px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
+.final h2{font-size:clamp(36px,5vw,52px);line-height:1.02}
+.vide{color:var(--gris);font-style:italic;margin:0}
+@media (max-width:600px){.deco{display:none}.mosaique{display:none}}
+</style>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+/* ====================== Données et état ====================== */
+const CONF = window.CONFIG || {};
+const COULEURS = { A:["#1E8A5A","#E3F4EB"], B:["#2F5BEA","#E4EBFD"], C:["#C9467E","#F8E4EE"], D:["#C24A24","#FBE6DF"], E:["#6E4BD8","#EEE8FC"] };
+const LIB = { ok:"Maîtrisé", ko:"À apprendre", q:"Question" };
+const K_REP = "refcomp-reponses-v2", K_PERS = "refcomp-personne";
+let DATA = null, reponses = {}, personne = null;
+let ouverts = {}, bulle = null, voirTout = false;
+
+function lire(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function ecrire(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+reponses = lire(K_REP, {}); personne = lire(K_PERS, null);
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sansCode = s => String(s).replace(/^[A-Z]?\.?\d+(\.\d+)*\s*-\s*/, "").replace(/^[A-Z]\s*-\s*/, "");
+const lettreDe = t => (String(t).match(/^([A-Z])\b/) || [,"?"])[1];
+const couleurDe = t => COULEURS[lettreDe(t)] || ["#1B2A6B","#F4F6FB"];
+const nomComplet = () => personne ? `${personne.prenom} ${personne.nom}` : "";
+
+function themes(){ const o=[]; DATA.lignes.forEach(l => { if(!o.includes(l.thematique)) o.push(l.thematique); }); return o; }
+function lignesDe(t){ return DATA.lignes.filter(l => l.thematique === t); }
+function chapitresDe(t){
+  const m = new Map();
+  lignesDe(t).forEach(l => { if(!m.has(l.chapitre)) m.set(l.chapitre, []); m.get(l.chapitre).push(l); });
+  return [...m.entries()];
+}
+function compte(lignes){
+  const c = { ok:[], ko:[], q:[], vide:[] };
+  lignes.forEach(l => (c[reponses[l.id]?.etat] || c.vide).push(l));
+  return c;
+}
+
+/* ====================== Envoi au facteur ====================== */
+let envoiEnCours = false;
+async function envoyer(id){
+  if(!CONF.facteur || !personne) return;
+  const r = reponses[id] || {};
+  try {
+    const rep = await fetch(CONF.facteur, {
+      method:"POST", headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ prenom: personne.prenom, nom: personne.nom, ligne: id,
+                             reponse: r.etat ? LIB[r.etat] : "", remarque: r.etat === "q" ? (r.remarque || "") : "" })
+    });
+    if(!rep.ok) throw new Error(rep.status);
+    if(reponses[id]) reponses[id].envoye = true; else reponses[id] = { envoye:true };
+  } catch(e) {
+    if(reponses[id]) reponses[id].envoye = false; else reponses[id] = { envoye:false };
+  }
+  ecrire(K_REP, reponses); majEtat(id);
+}
+async function renvoyerEnAttente(){
+  if(envoiEnCours || !CONF.facteur || !personne) return;
+  envoiEnCours = true;
+  for(const id of Object.keys(reponses)) if(reponses[id].envoye === false) await envoyer(+id);
+  envoiEnCours = false;
+}
+setInterval(renvoyerEnAttente, 20000);
+
+/* ====================== Chargement ====================== */
+async function charger(){
+  try { const r = await fetch("data.json", {cache:"no-store"}); if(!r.ok) throw 0; DATA = await r.json(); }
+  catch(e){ const emb = document.getElementById("data-embarquee"); if(emb) DATA = JSON.parse(emb.textContent); }
+  if(!DATA){ app().innerHTML = `<p class="in erreur" style="padding-block:40px">Impossible de charger les données (data.json).</p>`; return; }
+  document.getElementById("nom-site").textContent = DATA.accueil?.titre || "Référentiel de compétences";
+  document.getElementById("pied-info").textContent = CONF.facteur ? "Vos réponses sont enregistrées pour l'équipe formation." : "Mode test : vos réponses restent sur cet ordinateur.";
+  afficher(); renvoyerEnAttente();
+}
+const app = () => document.getElementById("app");
+window.addEventListener("hashchange", () => { bulle = null; afficher(); window.scrollTo(0,0); });
+
+function afficher(){
+  if(!DATA) return;
+  const h = location.hash, ts = themes(), m = h.match(/^#theme-(\d+)$/);
+  if(m && ts[+m[1]-1]){
+    if(!personne){ location.hash = "#accueil"; return; }
+    app().innerHTML = vueTheme(+m[1]-1);
+  }
+  else if(h === "#resultats") app().innerHTML = vueResultats();
+  else app().innerHTML = vueAccueil();
+}
+
+/* ====================== Écran 1 : accueil ====================== */
+const SVG_OK = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`;
+const SVG_KO = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+const SVG_FL = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+
+function vueAccueil(){
+  const ts = themes();
+  const titre = esc(DATA.accueil?.titre || "Référentiel de compétences");
+  const qui = personne
+    ? `<div class="qui"><strong>Bonjour ${esc(nomComplet())} !</strong>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <a class="btn ombre" href="#theme-1">Continuer ${SVG_FL}</a>
+          <button class="btn sec" type="button" id="changer">Ce n'est pas moi</button>
+        </div></div>`
+    : `<form class="qui" id="form-qui" novalidate>
+        <strong>Pour commencer, qui êtes-vous ?</strong>
+        <div class="champs">
+          <div class="champ"><label for="prenom">Prénom *</label><input id="prenom" autocomplete="given-name" required maxlength="60"></div>
+          <div class="champ"><label for="nom">Nom *</label><input id="nom" autocomplete="family-name" required maxlength="60"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <button class="btn ombre" type="submit">Commencer ${SVG_FL}</button>
+          <span class="gris" style="font-size:13px;flex:1 1 220px">${CONF.facteur ? "Vos réponses et questions sont enregistrées au fur et à mesure pour l'équipe formation." : "Mode test : rien n'est envoyé."}</span>
+        </div>
+        <span class="erreur" id="err-qui" role="alert"></span>
+      </form>`;
+  const presentes = ts.map((t,i) => ({ t, i, l: lettreDe(t) }));
+  const manquantes = ["A","B","C","D","E"].filter(x => !presentes.some(p => p.l === x));
+  const dispo = presentes.map(({t,i,l}) => {
+    const [c] = couleurDe(t), ch = chapitresDe(t), n = lignesDe(t).length;
+    return `<a class="theme-dispo" href="#theme-${i+1}" style="background:${c}">
+      <i class="deco" style="right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:#fff;opacity:.14"></i>
+      <i class="deco" style="right:200px;bottom:-30px;width:70px;height:70px;border-radius:70px 0 0 0;background:var(--jaune)"></i>
+      <span class="lettre" style="color:${c}">${esc(l)}</span>
+      <span class="corps"><span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h3 class="titre">${esc(sansCode(t))}</h3>
+        <span class="pill" style="background:var(--jaune);color:var(--navy);padding:5px 12px;font-size:12px">DISPONIBLE</span></span>
+        <span style="font-size:16px;opacity:.9">${n} compétences</span>
+        <span class="chips">${ch.map(([c]) => `<span>${esc(sansCode(c))}</span>`).join("")}</span></span>
+      <span class="go">Commencer ${SVG_FL}</span></a>`;
+  }).join("");
+  const bientot = manquantes.map(l => { const [c,p] = COULEURS[l]; return `<div class="theme-bientot" style="background:${p}">
+      <i class="deco" style="right:-36px;top:-36px;width:110px;height:110px;border-radius:0 0 0 110px;background:${c};opacity:.18"></i>
+      <span class="lettre" style="color:${c}">${l}</span><h3 class="titre">Thématique ${l}</h3>
+      <span class="pill" style="background:#fff;color:var(--gris);position:relative">Bientôt disponible</span></div>`; }).join("");
+  return `
+  <section class="in hero">
+    <div class="txt">
+      <span class="pill" style="align-self:flex-start;background:var(--violet-p);color:#4B2FA8">Auto-évaluation · quelques minutes par thématique</span>
+      <h1 class="titre">Où en êtes-vous avec le <span class="surl">numérique</span> ?</h1>
+      <p class="bienv">${esc(DATA.accueil?.texte || "")}</p>
+      ${qui}
+      <div class="legende">
+        <span><span class="rond" style="background:var(--vert-p);color:var(--vert)">${SVG_OK}</span>Je maîtrise</span>
+        <span><span class="rond" style="background:var(--corail-p);color:var(--corail)">${SVG_KO}</span>Je veux apprendre</span>
+        <span><span class="rond" style="background:var(--jaune-p)">?</span>J'ai une question</span>
+      </div>
+    </div>
+    <div class="mosaique" aria-hidden="true">
+      <i style="background:#FFD626;border-radius:100% 0 0 0"></i><i style="background:#6E4BD8;border-radius:50%"></i><i style="background:#2F5BEA;border-radius:0 0 100% 0"></i>
+      <i style="background:#C9467E;border-radius:100% 0 0 0"></i><i style="background:#1B2A6B;border-radius:18px;display:grid;place-items:center;color:#FFD626">${SVG_OK.replace(/16/g,"40")}</i><i style="background:#1E8A5A;border-radius:0 100% 0 100%"></i>
+      <i style="background:#2F5BEA;border-radius:100% 100% 0 0"></i><i style="background:#C24A24;border-radius:0 0 0 100%"></i><i style="background:#FFD626;border-radius:50%"></i>
+    </div>
+  </section>
+  <section class="themes-zone"><div class="in">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span class="reperes" style="color:var(--violet)">01 — THÉMATIQUES</span>
+      <h2 class="titre">Choisissez une thématique</h2>
+      <p class="gris" style="margin:0;font-size:17px">Commencez par celle qui vous concerne le plus.</p>
+    </div>
+    <div class="liste-themes" id="liste-themes">${dispo}${bientot}</div>
+  </div></section>`;
+}
+
+/* ====================== Écran 2 : compétences ====================== */
+function vueTheme(ti){
+  const t = themes()[ti], [coul] = couleurDe(t), chs = chapitresDe(t), ls = lignesDe(t), c = compte(ls);
+  if(!(ti in ouverts)) ouverts[ti] = { 0:true, 1:true };
+  const rep = ls.length - c.vide.length, pct = Math.round(100*rep/ls.length);
+  const pastilles = chs.map(([ch], ci) => `<button type="button" class="pill ${ouverts[ti][ci] ? "" : "verre"}" data-ouvrir="${ci}" style="${ouverts[ti][ci] ? `background:#fff;color:${coul}` : ""}">${esc(sansCode(ch))}</button>`).join("");
+  const chapitres = chs.map(([ch, items], ci) => {
+    const o = !!ouverts[ti][ci], n = items.filter(l => reponses[l.id]?.etat).length;
+    return `<div>
+      <button type="button" class="chap-tete" data-basculer="${ci}" aria-expanded="${o}">
+        <span class="num" style="color:${coul}">${String(ci+1).padStart(2,"0")}</span>
+        <span class="t"><b>${esc(sansCode(ch))}</b><small data-chap="${ti}-${ci}">${items.length} compétences · ${n} répondue${n>1?"s":""}</small></span>
+        <span class="gris" style="font-size:14px;font-weight:600">${o ? "Replier ▲" : "Ouvrir ▼"}</span>
+      </button>
+      ${o ? `<div class="items">${items.map(itemHTML).join("")}</div>` : ""}
+    </div>`;
+  }).join("");
+  return `
+  <section class="bandeau" style="background:${coul}">
+    <i class="deco" style="right:-90px;top:30px;width:300px;height:300px;border-radius:50%;background:#fff;opacity:.14"></i>
+    <i class="deco" style="right:190px;bottom:40px;width:80px;height:80px;border-radius:80px 0 0 0;background:var(--jaune)"></i>
+    <div class="in">
+      <div class="haut">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="pill verre" href="#accueil">← Accueil</a>
+          <span class="pill verre" style="font-weight:400">Thématique ${esc(lettreDe(t))}</span>
+          <span class="pill" style="background:#fff;color:var(--navy)"><i style="width:8px;height:8px;border-radius:50%;background:${CONF.facteur ? "var(--vert)" : "#E0A100"};display:inline-block"></i>${esc(nomComplet())} · ${CONF.facteur ? "enregistrement automatique" : "mode test"}</span>
+        </div>
+        <a class="pill" href="#resultats" style="background:var(--jaune);color:var(--navy);font-size:14px;padding:10px 18px">Mes résultats →</a>
+      </div>
+      <h1 class="titre">${esc(sansCode(t))}</h1>
+      <p style="margin:0;font-size:18px;opacity:.92;max-width:640px">Pour chaque compétence, dites-nous où vous en êtes. Il n'y a pas de bonne ou de mauvaise réponse.</p>
+      <div class="stats"><span><strong>${chs.length}</strong> chapitres</span><span><strong>${ls.length}</strong> compétences</span><span><strong id="nb-rep">${rep}</strong> répondues</span></div>
+      <div class="chips" style="gap:8px">${pastilles}</div>
+    </div>
+  </section>
+  <section class="in deux-col">
+    <div class="col-liste">${chapitres}</div>
+    <aside class="bilan" id="bilan">${bilanHTML(ls, coul)}</aside>
+  </section>`;
+}
+function bilanHTML(ls, coul){
+  const c = compte(ls), rep = ls.length - c.vide.length, pct = Math.round(100*rep/ls.length);
+  return `<span class="reperes" style="color:${coul}">MON BILAN EN DIRECT</span>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;font-size:14px" class="gris"><span>Progression</span><strong style="color:var(--navy)">${rep} / ${ls.length}</strong></div>
+      <div class="jauge"><span style="width:${pct}%;background:${coul}"></span></div>
+    </div>
+    <div class="mini">
+      <div style="background:var(--vert-p)"><strong style="color:var(--vert)">${c.ok.length}</strong><span>Maîtrisées</span></div>
+      <div style="background:var(--corail-p)"><strong style="color:var(--corail)">${c.ko.length}</strong><span>À apprendre</span></div>
+      <div style="background:var(--jaune-p)"><strong>${c.q.length}</strong><span>Questions</span></div>
+      <div style="background:#fff"><strong class="gris">${c.vide.length}</strong><span>Sans réponse</span></div>
+    </div>
+    <a class="btn" href="#resultats">Voir mes résultats →</a>
+    <span class="gris" style="font-size:13px">${CONF.facteur ? "Chaque clic est enregistré tout de suite. Vous pouvez changer d'avis : la réponse est mise à jour." : "Mode test : les réponses restent sur cet ordinateur."}</span>`;
+}
+function itemHTML(l){
+  const r = reponses[l.id] || {}, e = r.etat;
+  const envoi = !CONF.facteur || !e ? "" : r.envoye === false
+    ? `<span class="etat-envoi attente"><i></i>En attente d'envoi…</span>` : r.envoye ? `<span class="etat-envoi"><i></i>Enregistré</span>` : "";
+  return `<div class="item ${e||""}" id="it-${l.id}" data-id="${l.id}">
+    <div class="ligne"><span class="texte">${esc(l.competence)}</span>
+      <div class="choix">
+        <button type="button" class="bok" data-choix="ok" aria-pressed="${e==="ok"}">${SVG_OK}Maîtrisé</button>
+        <button type="button" class="bko" data-choix="ko" aria-pressed="${e==="ko"}">${SVG_KO}À apprendre</button>
+        <button type="button" class="bq" data-choix="q" aria-pressed="${e==="q"}" aria-label="J'ai une question">?</button>
+      </div></div>
+    ${envoi}
+    ${e==="q" && r.remarque && bulle !== l.id ? `<div class="remarque"><strong>Ma remarque :</strong> ${esc(r.remarque)}</div>` : ""}
+    ${bulle === l.id ? `<div class="bulle">
+        <label for="bulle-txt">Votre question ou remarque</label>
+        <textarea id="bulle-txt" maxlength="1000" placeholder="Ex. : je ne trouve pas ce menu dans Orbis">${esc(e==="q" ? r.remarque || "" : "")}</textarea>
+        <div class="act">${e==="q" ? `<button type="button" class="btn sec" data-bulle="retirer">Retirer</button>` : ""}
+          <button type="button" class="btn sec" data-bulle="annuler">Annuler</button>
+          <button type="button" class="btn" data-bulle="ok">Enregistrer</button></div>
+      </div>` : ""}
+  </div>`;
+}
+function majItem(id){
+  const l = DATA.lignes.find(x => x.id === id), el = document.getElementById("it-"+id);
+  if(el) el.outerHTML = itemHTML(l);
+  const ti = themes().indexOf(l.thematique), b = document.getElementById("bilan");
+  if(b) b.innerHTML = bilanHTML(lignesDe(l.thematique), couleurDe(l.thematique)[0]);
+  const nb = document.getElementById("nb-rep"); if(nb){ const c = compte(lignesDe(l.thematique)); nb.textContent = lignesDe(l.thematique).length - c.vide.length; }
+  chapitresDe(l.thematique).forEach(([ch, items], ci) => {
+    const sm = document.querySelector(`[data-chap="${ti}-${ci}"]`); if(!sm) return;
+    const n = items.filter(x => reponses[x.id]?.etat).length;
+    sm.textContent = `${items.length} compétences · ${n} répondue${n>1?"s":""}`;
+  });
+}
+function majEtat(id){ if(bulle !== id) majItem(id); }
+function changer(id, etat, remarque){
+  if(etat) reponses[id] = { etat, remarque: etat === "q" ? remarque : "", envoye: CONF.facteur ? false : undefined };
+  else reponses[id] = { etat: null, envoye: CONF.facteur ? false : undefined };
+  ecrire(K_REP, reponses); bulle = null; majItem(id); envoyer(id);
+}
+
+/* ====================== Écran 3 : résultats ====================== */
+function vueResultats(){
+  const c = compte(DATA.lignes), tot = DATA.lignes.length, rep = tot - c.vide.length;
+  const liste = voirTout ? c.ko : c.ko.slice(0, 6);
+  const classement = c.ko.length ? `<div class="classement">${liste.map((l,i) => `<a href="${esc(l.lien || "#")}" target="_blank" rel="noopener">
+      <span class="n">${String(i+1).padStart(2,"0")}</span>
+      <span class="t"><b>${esc(l.competence)}</b><small>${esc(sansCode(l.chapitre))} · Voir la formation</small></span>${SVG_FL}</a>`).join("")}</div>
+      ${c.ko.length > 6 ? `<button type="button" class="btn sec" id="voir-tout" style="align-self:flex-start">${voirTout ? "Réduire la liste" : `Voir les ${c.ko.length-6} autres compétences à apprendre`}</button>` : ""}`
+    : `<p class="vide">Aucune compétence « à apprendre » pour l'instant.</p>`;
+  const parChap = {}; c.ok.forEach(l => { const k = sansCode(l.chapitre); parChap[k] = (parChap[k]||0)+1; });
+  return `
+  <section class="in res-tete">
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill" href="#accueil" style="background:var(--clair)">← Accueil</a>${personne ? `<a class="pill" href="#theme-1" style="background:var(--clair)">Modifier mes réponses</a>` : ""}</div>
+    <h1 class="titre">Votre <span class="surl">bilan</span></h1>
+    <p class="gris" style="margin:0;font-size:18px;max-width:640px">${rep ? `Vous avez répondu à ${rep} compétence${rep>1?"s":""} sur ${tot}. Voici ce que vous maîtrisez déjà et les formations qui peuvent vous aider pour le reste.` : "Vous n'avez encore répondu à aucune compétence. Choisissez une thématique pour commencer."}</p>
+  </section>
+  <section class="in"><div class="compteurs">
+    <div class="compteur" style="background:var(--vert);color:#fff"><i class="deco" style="right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:#fff;opacity:.12"></i><strong>${c.ok.length}</strong><span>Maîtrisées</span></div>
+    <div class="compteur" style="background:var(--corail);color:#fff"><i class="deco" style="right:-30px;bottom:-30px;width:110px;height:110px;border-radius:110px 0 0 0;background:#fff;opacity:.12"></i><strong>${c.ko.length}</strong><span>À apprendre</span></div>
+    <div class="compteur" style="background:var(--jaune)"><i class="deco" style="right:-30px;top:-30px;width:110px;height:110px;border-radius:0 0 0 110px;background:#fff;opacity:.3"></i><strong>${c.q.length}</strong><span>Questions</span></div>
+    <div class="compteur" style="background:var(--clair)"><strong class="gris">${c.vide.length}</strong><span>Sans réponse</span></div>
+  </div></section>
+  <section class="in" style="display:flex;flex-direction:column;gap:20px;padding-block:20px 36px">
+    <div style="display:flex;flex-direction:column;gap:8px"><span class="reperes" style="color:var(--corail)">À APPRENDRE</span>
+      <h2 class="titre" style="font-size:clamp(32px,4.5vw,44px);line-height:1.05">Vos formations conseillées</h2></div>
+    ${classement}
+  </section>
+  <section class="in blocs">
+    <div style="background:#FFFCEB;border:1px solid #F2DE8A"><h3 class="titre">Vos questions et remarques</h3>
+      ${c.q.length ? `<ul>${c.q.map(l => `<li><strong>${esc(l.competence)}</strong>${reponses[l.id]?.remarque ? `<br><span class="gris">« ${esc(reponses[l.id].remarque)} »</span>` : ""}</li>`).join("")}</ul>` : `<p class="vide">Aucune question.</p>`}</div>
+    <div style="background:#F3FAF6;border:1px solid #B8E0CB"><h3 class="titre">Ce que vous maîtrisez déjà</h3>
+      ${c.ok.length ? `<div class="chips">${Object.entries(parChap).map(([k,n]) => `<span style="background:#fff;border:1px solid #B8E0CB;padding:8px 14px;font-size:14px">${esc(k)} · ${n}</span>`).join("")}</div>` : `<p class="vide">Rien pour l'instant.</p>`}</div>
+  </section>
+  <section class="final">
+    <i class="deco" style="left:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:var(--violet)"></i>
+    <i class="deco" style="right:60px;top:-50px;width:150px;height:150px;border-radius:0 0 150px 0;background:#2F5BEA"></i>
+    <div class="in">
+      <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:10px;padding-left:clamp(0px,8vw,120px)">
+        <h2 class="titre">Votre fiche est prête</h2>
+        <p style="margin:0;font-size:17px">Téléchargez-la en PDF pour la garder ou la partager.</p>
+      </div>
+      <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:12px">
+        ${personne ? `<span style="font-size:15px">Fiche au nom de <strong>${esc(nomComplet())}</strong></span>` : ""}
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn" id="telecharger" style="min-height:56px;font-size:17px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger ma fiche</button>
+          ${CONF.facteur && rep ? `<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600"><i style="width:8px;height:8px;border-radius:50%;background:var(--vert);display:inline-block"></i>${Object.values(reponses).some(r => r.envoye === false) ? "Certaines réponses sont en attente d'envoi" : "Réponses transmises à l'équipe"}</span>` : ""}
+        </div>
+        <span class="erreur" id="err-pdf" role="alert"></span>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ====================== Événements ====================== */
+document.addEventListener("submit", e => {
+  if(e.target.id !== "form-qui") return;
+  e.preventDefault();
+  const p = document.getElementById("prenom"), n = document.getElementById("nom");
+  const pv = p.value.trim(), nv = n.value.trim();
+  p.setAttribute("aria-invalid", !pv); n.setAttribute("aria-invalid", !nv);
+  if(!pv || !nv){ document.getElementById("err-qui").textContent = "Merci d'indiquer votre prénom et votre nom."; (pv ? n : p).focus(); return; }
+  personne = { prenom: pv, nom: nv }; ecrire(K_PERS, personne);
+  location.hash = "#theme-1";
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a"); if(!t) return;
+  if(t.id === "changer"){ personne = null; reponses = {}; ecrire(K_PERS, null); ecrire(K_REP, {}); afficher(); return; }
+  if(t.id === "voir-tout"){ voirTout = !voirTout; afficher(); return; }
+  if(t.id === "telecharger"){ telechargerPDF(); return; }
+  if(t.matches("a.theme-dispo") && !personne){
+    e.preventDefault(); const p = document.getElementById("prenom");
+    document.getElementById("err-qui").textContent = "Indiquez d'abord votre prénom et votre nom."; p?.focus(); return;
+  }
+  const m = location.hash.match(/^#theme-(\d+)$/), ti = m ? +m[1]-1 : null;
+  if(t.dataset.basculer !== undefined){ ouverts[ti][t.dataset.basculer] = !ouverts[ti][t.dataset.basculer]; afficher(); return; }
+  if(t.dataset.ouvrir !== undefined){ ouverts[ti][t.dataset.ouvrir] = true; afficher(); return; }
+  const item = t.closest(".item"); if(!item) return;
+  const id = +item.dataset.id, r = reponses[id] || {};
+  if(t.dataset.choix === "ok" || t.dataset.choix === "ko"){ changer(id, r.etat === t.dataset.choix ? null : t.dataset.choix); return; }
+  if(t.dataset.choix === "q"){ const avant = bulle; bulle = (bulle === id) ? null : id; if(avant !== null && avant !== id) majItem(avant); majItem(id); document.getElementById("bulle-txt")?.focus(); return; }
+  if(t.dataset.bulle === "annuler"){ bulle = null; majItem(id); return; }
+  if(t.dataset.bulle === "retirer"){ changer(id, null); return; }
+  if(t.dataset.bulle === "ok"){ changer(id, "q", document.getElementById("bulle-txt").value.trim()); return; }
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape" && bulle !== null){ const id = bulle; bulle = null; majItem(id); } });
+
+/* ====================== Fiche PDF ====================== */
+function telechargerPDF(){
+  const err = document.getElementById("err-pdf");
+  if(!window.jspdf){ err.textContent = "Le module PDF n'a pas pu se charger (connexion internet ?)."; return; }
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit:"pt", format:"a4" });
+  const W = 595.28, H = 841.89, M = 42, NAVY = [27,42,107], GRIS = [74,85,120], LIGNE = [213,218,230];
+  const VIOLET = [110,75,216], CORAIL = [181,67,31], VERT = [30,125,82], BLEU = [47,91,234], JAUNE = [255,214,38];
+  const c = compte(DATA.lignes), tot = DATA.lignes.length, rep = tot - c.vide.length;
+  const date = new Date().toLocaleDateString("fr-FR", { day:"numeric", month:"long", year:"numeric" });
+  const nom = nomComplet() || "—";
+  const ts = [...new Set([...c.ok, ...c.ko].map(l => l.thematique))];
+  const themeTxt = ts.length === 1 ? `${lettreDe(ts[0])} · ${sansCode(ts[0])}` : `${ts.length || themes().length} thématiques`;
+  const txt = (s, x, y, o={}) => { doc.setFont("helvetica", o.b ? "bold" : "normal"); doc.setFontSize(o.t || 10); doc.setTextColor(...(o.c || NAVY)); doc.text(String(s), x, y, o.a ? {align:o.a} : undefined); };
+  const logo = (x, y, s) => { doc.setFillColor(...JAUNE); doc.roundedRect(x, y, s, s, s*.28, s*.28, "F"); txt("R", x+s/2, y+s*.7, { b:1, t:s*.55, a:"center" }); };
+  const BAS = H - 58;
+  let y;
+
+  // --- page 1 : en-tête
+  doc.setFillColor(...[238,232,252]); doc.circle(W-10, 10, 75, "F");
+  doc.setFillColor(...JAUNE); doc.circle(W-86, 62, 14, "F");
+  logo(M, M, 22); txt("Référentiel de compétences numériques · AP-HP", M+30, M+15, { b:1, t:10 });
+  y = M + 66;
+  txt("Fiche de", M, y, { b:1, t:30 });
+  const xb = M + doc.getTextWidth("Fiche de ") ; doc.setFillColor(...JAUNE); doc.roundedRect(xb-4, y-24, doc.getTextWidth("bilan")+8, 31, 6, 6, "F"); txt("bilan", xb, y, { b:1, t:30 });
+  y += 22;
+  let x = M; [["Nom : ", nom], ["Thématique : ", themeTxt], ["Date : ", date]].forEach(([k,v]) => {
+    txt(k, x, y, { c:GRIS }); x += doc.getTextWidth(k); txt(v, x, y, { b:1 }); x += doc.getTextWidth(v) + 18; });
+  y += 18;
+  const bw = (W - 2*M - 3*8) / 4;
+  [[c.ok.length,"Maîtrisées",[227,243,234],VERT],[c.ko.length,"À apprendre",[251,230,223],CORAIL],[c.q.length,"Questions",[255,244,194],NAVY],[c.vide.length,"Sans réponse",[244,246,251],GRIS]].forEach(([n,lib,f,col],i) => {
+    const bx = M + i*(bw+8); doc.setFillColor(...f); doc.roundedRect(bx, y, bw, 56, 12, 12, "F");
+    txt(n, bx+11, y+30, { b:1, t:24, c:col }); txt(lib, bx+11, y+46, { b:1, t:9 }); });
+  y += 70;
+  doc.setFillColor(238,240,246); doc.roundedRect(M, y, W-2*M-170, 6, 3, 3, "F");
+  doc.setFillColor(...VIOLET); if(rep) doc.roundedRect(M, y, (W-2*M-170)*rep/tot, 6, 3, 3, "F");
+  txt(`${rep} / ${tot} compétences renseignées`, W-M, y+6, { t:9, c:GRIS, a:"right" });
+  y += 34;
+
+  const entete = () => { logo(M, M-6, 16); txt(`Fiche de bilan · ${nom}`, M+22, M+6, { t:9, c:GRIS }); txt(themeTxt, W-M, M+6, { t:9, c:GRIS, a:"right" });
+    doc.setDrawColor(...LIGNE); doc.setLineWidth(.75); doc.line(M, M+16, W-M, M+16); return M + 40; };
+  const place = h => { if(y + h > BAS){ doc.addPage(); y = entete(); return true; } return false; };
+  const tete = () => { txt("N°", M, y, { b:1, t:9, c:GRIS }); txt("Compétence", M+30, y, { b:1, t:9, c:GRIS }); txt("Formation", W-M, y, { b:1, t:9, c:GRIS, a:"right" });
+    doc.setDrawColor(...NAVY); doc.setLineWidth(1.5); doc.line(M, y+5, W-M, y+5); y += 5; };
+
+  // --- formations conseillées
+  txt("Mes formations conseillées", M, y, { b:1, t:16 }); txt(`(${c.ko.length})`, M + doc.getTextWidth("Mes formations conseillées") + 5, y, { b:1, t:16, c:CORAIL });
+  y += 14; txt("Les compétences que vous souhaitez apprendre, avec le lien vers la formation correspondante.", M, y, { t:9, c:GRIS });
+  y += 18;
+  if(!c.ko.length){ txt("Aucune compétence « à apprendre ».", M, y+6, { t:10, c:GRIS }); y += 24; }
+  else {
+    tete(); let chap = null;
+    c.ko.forEach((l, i) => {
+      const lignes = doc.setFont("helvetica","bold").setFontSize(10).splitTextToSize(l.competence, W - 2*M - 30 - 112);
+      const h = 10 + lignes.length*12;
+      if(l.chapitre !== chap){ if(place(22 + h)) tete(); chap = l.chapitre; y += 15; txt(sansCode(l.chapitre), M, y, { b:1, t:9, c:VIOLET }); y += 5; doc.setDrawColor(...LIGNE); doc.setLineWidth(.75); doc.line(M, y, W-M, y); }
+      else if(place(h)) tete();
+      const yb = y + 15;
+      txt(String(i+1).padStart(2,"0"), M, yb+1, { b:1, t:12, c:CORAIL });
+      doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(...NAVY); doc.text(lignes, M+30, yb);
+      if(l.lien){ txt("Ouvrir la formation ›", W-M, yb, { b:1, t:9, c:BLEU, a:"right" }); const lw = doc.getTextWidth("Ouvrir la formation ›"); doc.link(W-M-lw, yb-9, lw, 12, { url:l.lien }); }
+      y += h; doc.setDrawColor(...LIGNE); doc.setLineWidth(.75); doc.line(M, y, W-M, y);
+    });
+  }
+
+  // --- ce que je maîtrise (liste complète)
+  y += 30; place(60);
+  txt("Ce que je maîtrise", M, y, { b:1, t:16 }); txt(`(${c.ok.length})`, M + doc.getTextWidth("Ce que je maîtrise") + 5, y, { b:1, t:16, c:VERT });
+  y += 14; txt("La liste complète des compétences que vous avez cochées « Maîtrisé ».", M, y, { t:9, c:GRIS }); y += 6;
+  if(!c.ok.length){ y += 16; txt("Rien pour l'instant.", M, y, { t:10, c:GRIS }); }
+  let chap = null;
+  c.ok.forEach(l => {
+    const lignes = doc.setFont("helvetica","normal").setFontSize(10).splitTextToSize(l.competence, W - 2*M - 18), h = 6 + lignes.length*12;
+    if(l.chapitre !== chap){ place(28 + h); chap = l.chapitre; y += 18; txt(`${sansCode(l.chapitre)} · ${c.ok.filter(x => x.chapitre === chap).length}`, M, y, { b:1, t:9, c:VERT }); y += 5; doc.setDrawColor(184,224,203); doc.line(M, y, W-M, y); y += 4; }
+    else place(h);
+    const yb = y + 11; doc.setDrawColor(...VERT); doc.setLineWidth(1.6); doc.lines([[3,3],[6,-7]], M+1, yb-3);
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(...NAVY); doc.text(lignes, M+18, yb); y += h;
+  });
+
+  // --- pieds de page
+  const n = doc.getNumberOfPages();
+  for(let i=1; i<=n; i++){ doc.setPage(i); doc.setDrawColor(...LIGNE); doc.setLineWidth(.75); doc.line(M, H-40, W-M, H-40);
+    txt("Référentiel de compétences numériques · AP-HP", M, H-27, { t:9, c:GRIS }); txt(`${date} · Page ${i} / ${n}`, W-M, H-27, { t:9, c:GRIS, a:"right" }); }
+  doc.save(`fiche-bilan${personne ? "-" + nomComplet().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-") : ""}.pdf`);
+}
+
+charger();
+}
+</script>
+</body>
+</html>
