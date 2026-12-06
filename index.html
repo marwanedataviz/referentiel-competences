@@ -105,8 +105,8 @@ footer.bas .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wra
 .bandeau .stats strong{font-family:var(--titre);font-size:26px}
 .verre{background:rgba(255,255,255,.18);color:#fff}
 .deux-col{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding-block:40px 80px}
-.col-liste{flex:999 1 560px;display:flex;flex-direction:column;gap:34px}
-.chap-tete{border:0;border-top:3px solid var(--navy);background:none;padding:16px 0 4px;display:flex;align-items:baseline;gap:16px;text-align:left;color:var(--navy);width:100%}
+.col-liste{flex:999 1 560px;display:flex;flex-direction:column}
+.chap-tete{border:0;background:none;padding:14px 0 4px;display:flex;align-items:baseline;gap:16px;text-align:left;color:var(--navy);width:100%}
 .chap-tete .num{font-family:var(--titre);font-weight:800;font-size:44px;line-height:1}
 .chap-tete .t{display:flex;flex-direction:column;gap:2px;flex:1}
 .chap-tete .t b{font-family:var(--titre);font-size:24px}
@@ -156,6 +156,24 @@ aside.bilan{flex:1 1 280px;background:var(--clair);border-radius:28px;padding:26
 .final .in{position:relative;padding-block:60px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
 .final h2{font-size:clamp(36px,5vw,52px);line-height:1.02}
 .vide{color:var(--gris);font-style:italic;margin:0}
+/* Frise de progression (écran compétences) : grise au départ, se remplit à chaque réponse */
+.rang{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:18px}
+.rail{position:relative;display:flex;justify-content:center;align-items:flex-start}
+.rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;background:var(--trait,#DDE2EE);transition:background .3s}
+.rang.debut .rail::before{top:22px}
+.rang.fin .rail::before{bottom:auto;height:22px}
+.noeud{position:relative;margin-top:22px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #C9D0E3;box-sizing:border-box;transition:border-color .3s}
+.noeud.fait{border-color:var(--coul)}
+.gros{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-top:12px;background:conic-gradient(var(--coul) var(--p), #DDE2EE 0)}
+.gros span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;background:#B7BECF;transition:background .3s}
+.gros.complet span{background:var(--coul)}
+.arrivee{position:relative;width:34px;height:34px;border-radius:50%;border:6px solid #DDE2EE;background:#fff;box-sizing:border-box;margin-top:4px;display:grid;place-items:center;transition:border-color .3s}
+.arrivee.complet{border-color:var(--jaune)}
+.rang-item>.item{margin-bottom:10px}
+.rang-chap>.chap-tete{margin-bottom:12px}
+/* Bouton qui se remplit avec la progression */
+.btn-prog{position:relative;display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:#DDE2EE;color:var(--gris);font-weight:600;font-size:16px;text-decoration:none;overflow:hidden}
+.btn-prog .plein{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;background:var(--navy);color:#fff;clip-path:inset(0 calc(100% - var(--p)) 0 0 round 999px);transition:clip-path .5s ease}
 /* Travelling de caméra : les 3 écrans sont posés côte à côte, la caméra glisse de l'un à l'autre */
 :root{--ecart:0px}
 .scene{position:relative;overflow:clip;background:#fff}
@@ -253,6 +271,7 @@ function afficher(){
   const c = cible();
   if(!c){ location.hash = "#accueil"; return; }
   page(c.pos).innerHTML = c.html();
+  remplirBouton();
   if(c.pos === posActuelle || !afficher.pret){ placer(c.pos); afficher.pret = true; return; }
   voyager(posActuelle, c.pos);
 }
@@ -370,15 +389,16 @@ function vueTheme(ti){
   const pastilles = chs.map(([ch], ci) => `<button type="button" class="pill ${ouverts[ti][ci] ? "" : "verre"}" data-ouvrir="${ci}" style="${ouverts[ti][ci] ? `background:#fff;color:${coul}` : ""}">${esc(sansCode(ch))}</button>`).join("");
   const chapitres = chs.map(([ch, items], ci) => {
     const o = !!ouverts[ti][ci], n = items.filter(l => reponses[l.id]?.etat).length;
-    return `<div>
-      <button type="button" class="chap-tete" data-basculer="${ci}" aria-expanded="${o}">
-        <span class="num" style="color:${coul}">${String(ci+1).padStart(2,"0")}</span>
-        <span class="t"><b>${esc(sansCode(ch))}</b><small data-chap="${ti}-${ci}">${items.length} compétences · ${n} répondue${n>1?"s":""}</small></span>
-        <span class="gris" style="font-size:14px;font-weight:600">${o ? "Replier ▲" : "Ouvrir ▼"}</span>
-      </button>
-      ${o ? `<div class="items">${items.map(itemHTML).join("")}</div>` : ""}
-    </div>`;
-  }).join("");
+    return `<div class="rang rang-chap ${ci===0 ? "debut" : ""}" style="--trait:${n===items.length ? coul : "#DDE2EE"}" id="chap-${ti}-${ci}">
+        <div class="rail">${grosRond(ci, n, items.length)}</div>
+        <button type="button" class="chap-tete" data-basculer="${ci}" aria-expanded="${o}">
+          <span class="t"><b>${esc(sansCode(ch))}</b><small data-chap="${ti}-${ci}">${items.length} compétences · ${n} répondue${n>1?"s":""}</small></span>
+          <span class="gris" style="font-size:14px;font-weight:600">${o ? "Replier ▲" : "Ouvrir ▼"}</span>
+        </button>
+      </div>
+      ${o ? items.map(itemHTML).join("") : ""}`;
+  }).join("") + `<div class="rang fin"><div class="rail">${arrivee(ls)}</div>
+      <p class="gris" id="fin-txt" style="margin:8px 0 0;font-size:14px;font-weight:600">${finTexte(ls)}</p></div>`;
   return `
   <section class="bandeau" style="background:${coul}">
     <i class="deco" style="right:-90px;top:30px;width:300px;height:300px;border-radius:50%;background:#fff;opacity:.14"></i>
@@ -399,10 +419,22 @@ function vueTheme(ti){
     </div>
   </section>
   <section class="in deux-col">
-    <div class="col-liste">${chapitres}</div>
+    <div class="col-liste" style="--coul:${coul}">${chapitres}</div>
     <aside class="bilan" id="bilan">${bilanHTML(ls, coul)}</aside>
   </section>`;
 }
+function grosRond(ci, n, total){
+  return `<span class="gros ${n===total ? "complet" : ""}" style="--p:${Math.round(100*n/total)}%" aria-hidden="true"><span>${String(ci+1).padStart(2,"0")}</span></span>`;
+}
+function arrivee(ls){
+  const c = compte(ls), ok = !c.vide.length;
+  return `<span class="arrivee ${ok ? "complet" : ""}" id="arrivee" aria-hidden="true"></span>`;
+}
+function finTexte(ls){
+  const c = compte(ls), rep = ls.length - c.vide.length;
+  return rep === ls.length ? "Questionnaire terminé, bravo !" : `Fin du questionnaire · ${rep} / ${ls.length} répondues`;
+}
+let dernierPct = 0;
 function bilanHTML(ls, coul){
   const c = compte(ls), rep = ls.length - c.vide.length, pct = Math.round(100*rep/ls.length);
   return `<span class="reperes" style="color:${coul}">MON BILAN EN DIRECT</span>
@@ -416,14 +448,16 @@ function bilanHTML(ls, coul){
       <div style="background:var(--jaune-p)"><strong>${c.q.length}</strong><span>Questions</span></div>
       <div style="background:#fff"><strong class="gris">${c.vide.length}</strong><span>Sans réponse</span></div>
     </div>
-    <a class="btn" href="#resultats">Voir mes résultats →</a>
+    <a class="btn-prog" id="btn-prog" href="#resultats" style="--p:${dernierPct}%" data-cible="${pct}"><span>Voir mes résultats →</span><span class="plein" aria-hidden="true">Voir mes résultats →</span></a>
     <span class="gris" style="font-size:13px">${CONF.facteur ? "Chaque clic est enregistré tout de suite. Vous pouvez changer d'avis : la réponse est mise à jour." : "Mode test : les réponses restent sur cet ordinateur."}</span>`;
 }
 function itemHTML(l){
   const r = reponses[l.id] || {}, e = r.etat;
-  const envoi = !CONF.facteur || !e ? "" : r.envoye === false
-    ? `<span class="etat-envoi attente"><i></i>En attente d'envoi…</span>` : r.envoye ? `<span class="etat-envoi"><i></i>Enregistré</span>` : "";
-  return `<div class="item ${e||""}" id="it-${l.id}" data-id="${l.id}">
+  const envoi = CONF.facteur && e !== undefined && r.envoye === false && !envoiEnCoursIds.has(l.id)
+    ? `<span class="etat-envoi attente"><i></i>En attente d'envoi…</span>` : "";
+  return `<div class="rang rang-item" id="rang-${l.id}" style="--trait:${e ? "var(--coul)" : "#DDE2EE"}">
+  <div class="rail"><span class="noeud ${e ? "fait" : ""}" aria-hidden="true"></span></div>
+  <div class="item ${e||""}" id="it-${l.id}" data-id="${l.id}">
     <div class="ligne"><span class="texte">${esc(l.competence)}</span>
       <div class="choix">
         <button type="button" class="bok" data-choix="ok" aria-pressed="${e==="ok"}">${SVG_OK}Maîtrisé</button>
@@ -439,10 +473,10 @@ function itemHTML(l){
           <button type="button" class="btn sec" data-bulle="annuler">Annuler</button>
           <button type="button" class="btn" data-bulle="ok">Enregistrer</button></div>
       </div>` : ""}
-  </div>`;
+  </div></div>`;
 }
 function majItem(id){
-  const l = DATA.lignes.find(x => x.id === id), el = document.getElementById("it-"+id);
+  const l = DATA.lignes.find(x => x.id === id), el = document.getElementById("rang-"+id);
   if(el) el.outerHTML = itemHTML(l);
   const ti = themes().indexOf(l.thematique), b = document.getElementById("bilan");
   if(b) b.innerHTML = bilanHTML(lignesDe(l.thematique), couleurDe(l.thematique)[0]);
@@ -451,8 +485,19 @@ function majItem(id){
     const sm = document.querySelector(`[data-chap="${ti}-${ci}"]`); if(!sm) return;
     const n = items.filter(x => reponses[x.id]?.etat).length;
     sm.textContent = `${items.length} compétences · ${n} répondue${n>1?"s":""}`;
+    const rang = document.getElementById(`chap-${ti}-${ci}`);
+    if(rang){ rang.querySelector(".rail").innerHTML = grosRond(ci, n, items.length); rang.style.setProperty("--trait", n===items.length ? couleurDe(l.thematique)[0] : "#DDE2EE"); }
   });
+  const ls = lignesDe(l.thematique), ar = document.getElementById("arrivee"), ft = document.getElementById("fin-txt");
+  if(ar) ar.classList.toggle("complet", !compte(ls).vide.length);
+  if(ft) ft.textContent = finTexte(ls);
+  remplirBouton();
 }
+function remplirBouton(){
+  const b = document.getElementById("btn-prog"); if(!b) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => { b.style.setProperty("--p", b.dataset.cible + "%"); dernierPct = +b.dataset.cible; }));
+}
+const envoiEnCoursIds = new Set();
 function majEtat(id){ if(bulle !== id) majItem(id); }
 function changer(id, etat, remarque){
   if(etat) reponses[id] = { etat, remarque: etat === "q" ? remarque : "", envoye: CONF.facteur ? false : undefined };
