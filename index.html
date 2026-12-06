@@ -42,7 +42,25 @@ header.top .in{display:flex;align-items:center;justify-content:space-between;gap
   <a class="btn" href="#resultats" style="min-height:44px;font-size:14px;padding:0 18px">Mes résultats</a>
 </div></header>
 
-<main id="app"><p class="in" style="padding-block:40px">Chargement…</p></main>
+<main id="app">
+  <div class="scene" id="scene">
+    <div class="decor" id="decor" aria-hidden="true">
+      <i style="left:4vw;top:90px;width:220px;height:220px;border-radius:50%;background:#6E4BD8"></i>
+      <i style="left:62vw;top:40px;width:180px;height:180px;border-radius:180px 0 0 0;background:#FFD626"></i>
+      <i style="left:118vw;top:220px;width:240px;height:240px;border-radius:0 0 240px 0;background:#2F5BEA"></i>
+      <i style="left:170vw;top:60px;width:200px;height:200px;border-radius:50%;background:#C9467E"></i>
+      <i style="left:228vw;top:260px;width:210px;height:210px;border-radius:0 210px 0 210px;background:#1E8A5A"></i>
+      <i style="left:280vw;top:80px;width:190px;height:190px;border-radius:190px 190px 0 0;background:#C24A24"></i>
+    </div>
+    <div class="camera" id="camera">
+      <div class="piste" id="piste">
+        <section class="page" id="page-0" aria-label="Accueil"><p class="in" style="padding-block:40px">Chargement…</p></section>
+        <section class="page" id="page-1" aria-label="Compétences"></section>
+        <section class="page" id="page-2" aria-label="Résultats"></section>
+      </div>
+    </div>
+  </div>
+</main>
 
 <style>
 footer.bas{background:var(--navy);color:#fff}
@@ -146,6 +164,16 @@ aside.bilan{flex:1 1 280px;background:var(--clair);border-radius:28px;padding:26
 .final .in{position:relative;padding-block:60px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
 .final h2{font-size:clamp(36px,5vw,52px);line-height:1.02}
 .vide{color:var(--gris);font-style:italic;margin:0}
+/* Travelling de caméra : les 3 écrans sont posés côte à côte, la caméra glisse de l'un à l'autre */
+:root{--ecart:56px}
+.scene{position:relative;overflow:clip;background:#E9ECF5}
+.decor{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.decor i{position:absolute;opacity:.9}
+.camera{position:relative;transform-origin:50% 0;will-change:transform}
+.piste{display:flex;align-items:flex-start;gap:var(--ecart);will-change:transform}
+.page{flex:0 0 100%;width:100%;background:#fff;transition:border-radius .3s,box-shadow .3s}
+.scene.en-vol .page{border-radius:28px;box-shadow:0 30px 80px rgba(27,42,107,.25);overflow:hidden}
+@media (max-width:600px){:root{--ecart:24px}.decor i{transform:scale(.5)}}
 @media (max-width:600px){.deco{display:none}.mosaique{display:none}}
 </style>
 
@@ -219,18 +247,64 @@ async function charger(){
   document.getElementById("pied-info").textContent = CONF.facteur ? "Vos réponses sont enregistrées pour l'équipe formation." : "Mode test : vos réponses restent sur cet ordinateur.";
   afficher(); renvoyerEnAttente();
 }
-const app = () => document.getElementById("app");
-window.addEventListener("hashchange", () => { bulle = null; afficher(); window.scrollTo(0,0); });
+const app = () => document.getElementById("page-" + posActuelle);
+const page = i => document.getElementById("page-" + i);
+let posActuelle = 0, enVol = false;
+const reduit = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.addEventListener("hashchange", () => { bulle = null; afficher(); });
 
+/* Quelle page (0 accueil, 1 compétences, 2 résultats) et quel contenu pour l'adresse actuelle */
+function cible(){
+  const h = location.hash, ts = themes(), m = h.match(/^#theme-(\d+)$/);
+  if(m && ts[+m[1]-1]) return personne ? { pos:1, html:() => vueTheme(+m[1]-1) } : null;
+  if(h === "#resultats") return { pos:2, html:vueResultats };
+  return { pos:0, html:vueAccueil };
+}
 function afficher(){
   if(!DATA) return;
-  const h = location.hash, ts = themes(), m = h.match(/^#theme-(\d+)$/);
-  if(m && ts[+m[1]-1]){
-    if(!personne){ location.hash = "#accueil"; return; }
-    app().innerHTML = vueTheme(+m[1]-1);
-  }
-  else if(h === "#resultats") app().innerHTML = vueResultats();
-  else app().innerHTML = vueAccueil();
+  const c = cible();
+  if(!c){ location.hash = "#accueil"; return; }
+  page(c.pos).innerHTML = c.html();
+  if(c.pos === posActuelle || !afficher.pret){ placer(c.pos); afficher.pret = true; return; }
+  voyager(posActuelle, c.pos);
+}
+
+/* Position fixe (sans animation) */
+function pas(){ return document.getElementById("scene").clientWidth + parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ecart")); }
+function placer(i){
+  posActuelle = i;
+  document.getElementById("piste").style.transform = `translateX(${-i*pas()}px)`;
+  document.getElementById("decor").style.transform = `translateX(${-i*pas()*0.35}px)`;
+  [0,1,2].forEach(k => { page(k).inert = k !== i; page(k).setAttribute("aria-hidden", k !== i); });
+  ajusterHauteur();
+}
+function ajusterHauteur(){ if(!enVol) document.getElementById("scene").style.height = page(posActuelle).offsetHeight + "px"; }
+const ro = new ResizeObserver(ajusterHauteur); [0,1,2].forEach(k => ro.observe(page(k)));
+window.addEventListener("resize", () => placer(posActuelle));
+
+/* Le travelling : la caméra recule un peu, glisse vers la page voulue, puis se rapproche */
+function voyager(de, vers){
+  if(reduit() || enVol){ window.scrollTo(0,0); placer(vers); return; }
+  enVol = true;
+  const scene = document.getElementById("scene"), cam = document.getElementById("camera");
+  const piste = document.getElementById("piste"), decor = document.getElementById("decor"), p = pas();
+  // Si une page intermédiaire est vide (on saute par-dessus), on lui donne un contenu pour le voyage
+  [0,1,2].forEach(k => { page(k).inert = false; if(!page(k).innerHTML.trim()) page(k).innerHTML = `<div class="in" style="height:60vh"></div>`; });
+  scene.style.height = Math.max(page(de).offsetHeight, Math.min(page(vers).offsetHeight, innerHeight)) + "px";
+  window.scrollTo({ top:0, behavior:"smooth" });
+  scene.classList.add("en-vol");
+  const duree = 1100 + 250*(Math.abs(vers-de)-1), courbe = "cubic-bezier(.65,0,.35,1)";
+  const zoom = window.innerWidth < 600 ? .86 : .8;
+  cam.animate([{ transform:"scale(1)" }, { transform:`scale(${zoom}) translateY(30px)`, offset:.35 }, { transform:`scale(${zoom}) translateY(30px)`, offset:.65 }, { transform:"scale(1)" }],
+              { duration:duree, easing:"ease-in-out" });
+  decor.animate([{ transform:`translateX(${-de*p*0.35}px)` }, { transform:`translateX(${-vers*p*0.35}px)` }], { duration:duree, easing:courbe, fill:"forwards" });
+  const a = piste.animate([{ transform:`translateX(${-de*p}px)` }, { transform:`translateX(${-vers*p}px)` }], { duration:duree, easing:courbe, fill:"forwards" });
+  a.onfinish = () => {
+    piste.style.transform = `translateX(${-vers*p}px)`; decor.style.transform = `translateX(${-vers*p*0.35}px)`;
+    a.cancel(); decor.getAnimations().forEach(x => x.cancel());
+    scene.classList.remove("en-vol"); enVol = false; placer(vers);
+    page(vers).querySelector("h1")?.setAttribute("tabindex","-1"); page(vers).querySelector("h1")?.focus({ preventScroll:true });
+  };
 }
 
 /* ====================== Écran 1 : accueil ====================== */
